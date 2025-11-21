@@ -37,17 +37,17 @@ fun ClickCount() {
             Text(
                 text = count.toString(),
                 style = MaterialTheme.typography.headlineLarge,
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(40.dp)
             )
             Button(
                 onClick = { count++ },
-                modifier = Modifier.padding(8.dp)
+                modifier = Modifier.padding(6.dp)
             ) {
                 Text("Нажать")
             }
             Button(
                 onClick = { count = 0 },
-                modifier = Modifier.padding(8.dp)
+                modifier = Modifier.padding(6.dp)
             ) {
                 Text("Очистить")
             }
