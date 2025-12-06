@@ -13,43 +13,62 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            ClickCount()
+            TemperatureConverter()
         }
     }
 }
 @OptIn(ExperimentalMaterial3Api::class)
 @Preview
 @Composable
-fun ClickCount() {
-    var count by remember { mutableIntStateOf(0) }
+fun TemperatureConverter() {
+    var cel by remember { mutableStateOf("") }
+    var fah by remember { mutableStateOf("") }
     Scaffold(
         topBar = {
-            CenterAlignedTopAppBar(title = { Text("Счётчик") })
+            CenterAlignedTopAppBar(title = { Text("Конвертер температур") })
         }
     ) { innerPadding ->
         Column(
             modifier = Modifier
                 .padding(innerPadding)
+                .padding(16.dp)
                 .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            Text(
-                text = count.toString(),
-                style = MaterialTheme.typography.headlineLarge,
-                modifier = Modifier.padding(40.dp)
+            OutlinedTextField(
+                value = cel,
+                onValueChange = { newValue ->
+                    cel = newValue
+                    if (newValue.isNotEmpty()) {
+                        val c = newValue.toDoubleOrNull() ?: 0.0
+                        fah = "%.2f".format(c * 9 / 5 + 32)
+                    } else {
+                        fah = ""
+                    }
+                },
+                label = { Text("°C") },
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true
             )
+            Spacer(modifier = Modifier.height(16.dp))
+            OutlinedTextField(
+                value = fah,
+                onValueChange = {  },
+                label = { Text("°F") },
+                modifier = Modifier.fillMaxWidth(),
+                enabled = false,
+                singleLine = true
+            )
+            Spacer(modifier = Modifier.height(24.dp))
             Button(
-                onClick = { count++ },
+                onClick = {
+                    cel = ""
+                    fah = ""
+                },
                 modifier = Modifier.padding(6.dp)
             ) {
-                Text("Нажать")
-            }
-            Button(
-                onClick = { count = 0 },
-                modifier = Modifier.padding(6.dp)
-            ) {
-                Text("Очистить")
+                Text("Сбросить")
             }
         }
     }
